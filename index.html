@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevOps End to End | Aasifa Shaik</title>
+  <meta name="description" content="A hands-on, beginner-friendly DevOps blog: from a developer's code to production, with every command, tool and concept explained.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">DevOps<span>.</span>End to End</a>
+    <button class="menu-btn" aria-label="Open lab menu" aria-expanded="false">Labs</button>
+    <nav class="links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="lab1-code-to-live.html">Lab 1</a>
+    </nav>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Labs">
+      <h4>Labs</h4>
+      <ol>
+        <li><a class="current" href="index.html">Overview</a></li>
+        <li><a href="lab1-code-to-live.html">Lab 1: Code to Live</a></li>
+        <li class="soon"><a href="#">Lab 2: Docker <span class="tag">soon</span></a></li>
+        <li class="soon"><a href="#">Lab 3: Kubernetes <span class="tag">soon</span></a></li>
+        <li class="soon"><a href="#">Lab 4: Helm <span class="tag">soon</span></a></li>
+        <li class="soon"><a href="#">Lab 5: CI pipeline <span class="tag">soon</span></a></li>
+        <li class="soon"><a href="#">Lab 6: Releases <span class="tag">soon</span></a></li>
+        <li class="soon"><a href="#">Lab 7: Bug fix and hotfix <span class="tag">soon</span></a></li>
+        <li class="soon"><a href="#">Lab 8: Deploy strategies <span class="tag">soon</span></a></li>
+      </ol>
+    </aside>
+
+    <main>
+      <section class="hero" style="padding-top:0">
+        <p class="eyebrow">A learning project</p>
+        <h1>DevOps, end to end</h1>
+        <p class="lead">From a developer's laptop to production, with every command, tool and concept explained in plain words. Each lab is one small, working step, and every term is paired with its equivalent in GitLab, Jenkins and AWS.</p>
+        <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+          <a class="btn primary" href="lab1-code-to-live.html">Start with Lab 1</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>The full journey</h2>
+        <p class="lead">Every lab adds one stage to the same loop. The highlighted stage is where you are now.</p>
+        <div class="strip" aria-label="Delivery stages">
+          <span class="pill here">Code and Git</span><span class="arrow">&rarr;</span>
+          <span class="pill">Build image</span><span class="arrow">&rarr;</span>
+          <span class="pill">Registry</span><span class="arrow">&rarr;</span>
+          <span class="pill">Deploy</span><span class="arrow">&rarr;</span>
+          <span class="pill">Verify</span><span class="arrow">&rarr;</span>
+          <span class="pill">Release</span><span class="arrow">&rarr;</span>
+          <span class="pill">Monitor and recover</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Labs</h2>
+        <div class="grid" style="margin-top:14px">
+          <a class="card lab-card" href="lab1-code-to-live.html">
+            <span class="num">LAB 1</span><h3>Code to Live</h3>
+            <p>Repo, feature branch, pull request, a GitHub Actions pipeline and a live GitHub Pages site. Git commands explained, with GitLab equivalents.</p>
+          </a>
+          <div class="card lab-card soon"><span class="num">LAB 2</span><h3>Docker</h3><p>Package the site in an image: build, run, tag, inspect.</p></div>
+          <div class="card lab-card soon"><span class="num">LAB 3</span><h3>Kubernetes</h3><p>Deployment, Service, probes, rolling update and rollback.</p></div>
+          <div class="card lab-card soon"><span class="num">LAB 4</span><h3>Helm</h3><p>One chart, with dev, staging and prod values.</p></div>
+          <div class="card lab-card soon"><span class="num">LAB 5</span><h3>CI pipeline</h3><p>Lint, test, build, scan and push the image.</p></div>
+          <div class="card lab-card soon"><span class="num">LAB 6</span><h3>Releases</h3><p>Versions, code freeze, rc1, rc2, tags and promotion.</p></div>
+          <div class="card lab-card soon"><span class="num">LAB 7</span><h3>Bug fix and hotfix</h3><p>Break it, fix it, and roll back safely.</p></div>
+          <div class="card lab-card soon"><span class="num">LAB 8</span><h3>Deploy strategies</h3><p>Rolling, blue-green, canary and regions.</p></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>How to read this blog</h2>
+        <div class="grid" style="margin-top:14px">
+          <div class="card"><h3>Small steps</h3><p class="muted">Each lab is a walkthrough. Click Next to see exactly what happens at each step.</p></div>
+          <div class="card"><h3>Equivalent terms</h3><p class="muted">Every concept is mapped to GitHub, GitLab and Jenkins, so you recognise it in any tool.</p></div>
+          <div class="card"><h3>Real mistakes</h3><p class="muted">Each lab ends with the errors that actually happened and how they were fixed.</p></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>DevOps End to End, a learning project by Aasifa Shaik</footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

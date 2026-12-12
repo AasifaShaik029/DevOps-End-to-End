@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 1: Code to Live | DevOps End to End</title>
+  <meta name="description" content="Lab 1 of an end-to-end DevOps blog: write code, create a repo, branch, commit, open a pull request, and publish with GitHub Actions and GitHub Pages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">DevOps<span>.</span>End to End</a>
+    <button class="menu-btn" aria-label="Open lab menu" aria-expanded="false">Labs</button>
+    <nav class="links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="#flow">Walkthrough</a>
+      <a href="#git">Commands</a>
+      <a href="#pipeline">Pipeline</a>
+    </nav>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Labs">
+      <h4>Labs</h4>
+      <ol>
+        <li><a href="index.html">Overview</a></li>
+        <li><a class="current" href="lab1-code-to-live.html">Lab 1: Code to Live</a></li>
+        <li class="soon"><a href="#">Lab 2: Docker <span class="tag">soon</span></a></li>
+        <li class="soon"><a href="#">Lab 3: Kubernetes <span class="tag">soon</span></a></li>
+        <li class="soon"><a href="#">Lab 4: Helm <span class="tag">soon</span></a></li>
+        <li class="soon"><a href="#">Lab 5: CI pipeline <span class="tag">soon</span></a></li>
+        <li class="soon"><a href="#">Lab 6: Releases <span class="tag">soon</span></a></li>
+        <li class="soon"><a href="#">Lab 7: Bug fix and hotfix <span class="tag">soon</span></a></li>
+        <li class="soon"><a href="#">Lab 8: Deploy strategies <span class="tag">soon</span></a></li>
+      </ol>
+      <h4>On this page</h4>
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#flow">Walkthrough</a></li>
+        <li><a href="#git">Git commands</a></li>
+        <li><a href="#terms">GitHub vs GitLab</a></li>
+        <li><a href="#pipeline">The pipeline</a></li>
+        <li><a href="#share">Share your portfolio</a></li>
+        <li><a href="#fixes">When it goes wrong</a></li>
+      </ol>
+    </aside>
+
+    <main>
+
+      <!-- OVERVIEW -->
+      <section id="overview" class="hero" style="padding-top:0">
+        <p class="eyebrow">Lab 1</p>
+        <h1>Code to Live</h1>
+        <p class="lead">Follow one change from a developer's laptop to a live website: write the code, put it in a GitHub repo, work on a feature branch, open a pull request, and let a GitHub Actions pipeline publish it to GitHub Pages.</p>
+        <div class="jump">
+          <a href="#flow">1. Walkthrough</a>
+          <a href="#git">2. Git commands</a>
+          <a href="#terms">3. GitHub vs GitLab</a>
+          <a href="#pipeline">4. The pipeline</a>
+          <a href="#share">5. Share it</a>
+        </div>
+
+        <div class="grid" style="margin-top:22px">
+          <div class="card"><h3>You will learn</h3><p class="muted">The Git commands a DevOps engineer uses every day, what a branch and a pull request are for, and how a pipeline file turns a merge into a deployment.</p></div>
+          <div class="card"><h3>You will build</h3><p class="muted">A repo, a feature branch, a workflow file and a public website link you can put on your resume.</p></div>
+          <div class="card"><h3>Tools</h3><p class="muted">Git, GitHub, GitHub Actions, GitHub Pages. Every term is paired with its GitLab and Jenkins equivalent.</p></div>
+        </div>
+
+        <div class="callout"><strong>The big picture.</strong> Developer writes code, pushes to git, a pipeline builds and publishes, users see the result. This lab is the smallest complete version of that loop. Later labs add Docker, Kubernetes, Helm and releases to the same loop.</div>
+      </section>
+
+      <!-- 1. WALKTHROUGH -->
+      <section id="flow">
+        <h2>1. Walkthrough: what happens at each step</h2>
+        <p class="lead">Click <b>Next</b> (or press the right arrow key) to move through the lab. The boxes show where the work happens, and the branch map shows what Git looks like at that moment.</p>
+        <div class="stepper" id="stepper">
+          <ul class="step-list" id="step-list" aria-label="Steps"></ul>
+          <div class="step-detail card" id="step-detail" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 2. GIT COMMANDS -->
+      <section id="git">
+        <h2>2. Git commands used in this lab</h2>
+        <p class="lead">What each command does, in one line. The Step column points back to the walkthrough.</p>
+        <input class="filter" type="search" placeholder="Filter commands, for example commit or branch" data-filter="git-table" aria-label="Filter git commands">
+        <div class="table-wrap">
+          <table id="git-table">
+            <thead><tr><th>Command</th><th>What it does</th><th>Step</th></tr></thead>
+            <tbody>
+              <tr><td><code>git config user.name "Name"</code></td><td>Sets the name stamped on your commits.</td><td>5</td></tr>
+              <tr><td><code>git config user.email "email"</code></td><td>Sets the email stamped on your commits. It becomes public, so use a personal one.</td><td>5</td></tr>
+              <tr><td><code>git config user.name</code></td><td>Prints the current value, a quick check.</td><td>5</td></tr>
+              <tr><td><code>git clone &lt;url&gt;</code></td><td>Copies a remote repo to your laptop.</td><td>4</td></tr>
+              <tr><td><code>git status</code></td><td>Shows which files are untracked, changed or staged.</td><td>6, 7</td></tr>
+              <tr><td><code>git add &lt;path&gt;</code></td><td>Stages files: picks what goes into the next commit.</td><td>7, 11</td></tr>
+              <tr><td><code>git commit -m "message"</code></td><td>Saves a snapshot of the staged files with a message.</td><td>7, 11</td></tr>
+              <tr><td><code>git log --oneline</code></td><td>Shows history, one short line per commit.</td><td>7</td></tr>
+              <tr><td><code>git show --stat --oneline HEAD</code></td><td>Lists the files in the latest commit. Use it as a last check before pushing.</td><td>8</td></tr>
+              <tr><td><code>git push -u origin main</code></td><td>Uploads your commits and links local main to the remote main.</td><td>8</td></tr>
+              <tr><td><code>git switch -c &lt;branch&gt;</code></td><td>Creates a branch and moves onto it.</td><td>9</td></tr>
+              <tr><td><code>git branch</code></td><td>Lists branches. The star marks the current one.</td><td>9</td></tr>
+              <tr><td><code>git switch &lt;branch&gt;</code></td><td>Moves between existing branches.</td><td>Daily use</td></tr>
+              <tr><td><code>git fetch origin</code></td><td>Downloads new information from GitHub without changing your files.</td><td>Daily use</td></tr>
+              <tr><td><code>git pull</code></td><td>Fetches and merges the remote changes into your current branch.</td><td>Daily use</td></tr>
+              <tr><td><code>git diff</code></td><td>Shows the line-by-line changes you have not staged yet.</td><td>Daily use</td></tr>
+              <tr><td><code>cd</code>, <code>ls</code></td><td>Shell: change folder, list files.</td><td>1, 4</td></tr>
+              <tr><td><code>mkdir -p &lt;folder&gt;</code></td><td>Shell: create a folder, no error if it already exists.</td><td>6, 10</td></tr>
+              <tr><td><code>rsync -av --exclude 'x' src/ dst/</code></td><td>Shell: copy a folder while skipping some files.</td><td>6</td></tr>
+              <tr><td><code>cat &gt; file &lt;&lt;'EOF' ... EOF</code></td><td>Shell: writes the text between the markers into a file. Safer than pasting into an editor, which can break indentation.</td><td>10</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout"><strong>Classic token, not fine-grained.</strong> For <code>git push</code> over HTTPS use a <b>classic</b> Personal Access Token with the scopes <code>repo</code> and <code>workflow</code>. Fine-grained tokens must be limited to chosen repos and given Contents and Workflows permissions one by one, and a missing permission shows up as a confusing <code>403</code>. Use your GitHub username, not your email, and never share the token.</div>
+      </section>
+
+      <!-- 3. TERMS -->
+      <section id="terms">
+        <h2>3. Equivalent terms: GitHub, GitLab and Jenkins</h2>
+        <p class="lead">Learn a concept once, then recognise it in any tool. For example, <code>.github/workflows/pages.yml</code> on GitHub is <code>.gitlab-ci.yml</code> on GitLab.</p>
+        <input class="filter" type="search" placeholder="Filter terms, for example runner or secret" data-filter="terms-table" aria-label="Filter terms">
+        <div class="table-wrap">
+          <table id="terms-table">
+            <thead><tr><th>GitHub</th><th>GitLab</th><th>Jenkins</th><th>Meaning</th></tr></thead>
+            <tbody>
+              <tr><td>Repository</td><td>Project</td><td>SCM repo</td><td>The folder of code plus its full history.</td></tr>
+              <tr><td>Pull request (PR)</td><td>Merge request (MR)</td><td>PR in a multibranch job</td><td>A request to merge a branch, with review.</td></tr>
+              <tr><td><code>.github/workflows/*.yml</code></td><td><code>.gitlab-ci.yml</code></td><td><code>Jenkinsfile</code></td><td>The file that defines the pipeline.</td></tr>
+              <tr><td>Workflow</td><td>Pipeline</td><td>Pipeline</td><td>One automated run, from trigger to finish.</td></tr>
+              <tr><td>Trigger (<code>on:</code>)</td><td><code>rules:</code>, <code>workflow:rules</code></td><td>Triggers, webhooks</td><td>What starts a run.</td></tr>
+              <tr><td>Job</td><td>Job</td><td>Stage or build</td><td>A group of steps on one machine.</td></tr>
+              <tr><td>Step</td><td>A line in <code>script:</code></td><td><code>sh</code> step</td><td>One action inside a job.</td></tr>
+              <tr><td>Runner (<code>runs-on</code>)</td><td>Runner (<code>tags</code>, <code>image</code>)</td><td>Agent or node</td><td>The machine that runs the job.</td></tr>
+              <tr><td>Action (<code>uses:</code>)</td><td>CI/CD component, <code>include:</code></td><td>Shared library</td><td>A reusable building block.</td></tr>
+              <tr><td>Secrets</td><td>CI/CD variables (masked)</td><td>Credentials store</td><td>Passwords and tokens kept out of code.</td></tr>
+              <tr><td>Environment</td><td>Environment</td><td>No built-in</td><td>A deployment target such as staging or prod.</td></tr>
+              <tr><td>Artifact</td><td>Artifacts</td><td><code>archiveArtifacts</code></td><td>Files a job produces for later use.</td></tr>
+              <tr><td><code>concurrency</code></td><td><code>resource_group</code></td><td>Lockable resources</td><td>Stops two deployments running together.</td></tr>
+              <tr><td>Actions tab</td><td>CI/CD, Pipelines</td><td>Build History</td><td>Where you watch runs and read logs.</td></tr>
+              <tr><td>Personal access token (classic)</td><td>Personal access token</td><td>API token or credential</td><td>A password substitute for Git and APIs.</td></tr>
+              <tr><td>GitHub Pages</td><td>GitLab Pages</td><td>No built-in</td><td>Free static website hosting from a repo.</td></tr>
+              <tr><td>GHCR</td><td>Container Registry</td><td>Nexus, Artifactory, ECR</td><td>Where Docker images are stored (a later lab).</td></tr>
+              <tr><td>Branch protection</td><td>Protected branches</td><td>Branch sources rules</td><td>Rules such as "no direct pushes to main".</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:28px">Concepts in one line each</h3>
+        <div class="grid" style="margin-top:12px">
+          <div class="card"><h3>Commit</h3><p class="muted">A saved snapshot of your files with an id and a message.</p></div>
+          <div class="card"><h3>Branch</h3><p class="muted">A separate line of work, so main stays safe.</p></div>
+          <div class="card"><h3>Pull request</h3><p class="muted">Asking to merge a branch into main, with review.</p></div>
+          <div class="card"><h3>CI</h3><p class="muted">Continuous Integration: build and test on every change.</p></div>
+          <div class="card"><h3>CD</h3><p class="muted">Continuous Delivery: deploy automatically after the checks.</p></div>
+          <div class="card"><h3>Workflow file</h3><p class="muted">YAML that tells the platform when to run and what to do.</p></div>
+          <div class="card"><h3>Runner</h3><p class="muted">The temporary machine that executes the job.</p></div>
+          <div class="card"><h3>Artifact</h3><p class="muted">The packaged output that gets published or passed on.</p></div>
+          <div class="card"><h3>Token</h3><p class="muted">A password for tools. Keep it secret and let it expire.</p></div>
+        </div>
+      </section>
+
+      <!-- 4. PIPELINE -->
+      <section id="pipeline">
+        <h2>4. The pipeline: creating it and what the deploy job contains</h2>
+        <p class="lead">Creating a pipeline on GitHub is one file in <code>.github/workflows/</code>. Why that folder? GitHub only looks there, and files anywhere else are ignored. The GitLab equivalent is <code>.gitlab-ci.yml</code> at the repo root.</p>
+
+        <ol class="steps-list">
+          <li><b>Create a branch</b> so main stays safe: <code>git switch -c feature/pages-deploy</code></li>
+          <li><b>Add the workflow file</b> with the command below.</li>
+          <li><b>Commit and push the branch</b>, then <b>open a pull request</b>.</li>
+          <li><b>Set Pages to use GitHub Actions:</b> repo Settings, Pages, Source: GitHub Actions.</li>
+          <li><b>Merge.</b> The push to main starts the run. Watch it in the Actions tab.</li>
+        </ol>
+
+        <h3 style="margin-top:8px">Create the file</h3>
+<pre class="static-cmd">mkdir -p .github/workflows
+cat &gt; .github/workflows/pages.yml &lt;&lt;'EOF'
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Package the app folder
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: app
+
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
+EOF</pre>
+
+        <h3 style="margin-top:24px">Explore the file</h3>
+        <p class="muted">Hover or click any block. The panel explains it in short and gives the GitLab equivalent.</p>
+
+        <div class="explorer">
+          <div class="yaml" role="group" aria-label="The workflow file">
+            <button class="yblock" type="button" data-key="name">name: Deploy portfolio to GitHub Pages</button>
+            <button class="yblock" type="button" data-key="trigger">on:
+  push:
+    branches: [main]</button>
+            <button class="yblock" type="button" data-key="dispatch">  workflow_dispatch:</button>
+            <button class="yblock" type="button" data-key="permissions">permissions:
+  contents: read
+  pages: write
+  id-token: write</button>
+            <button class="yblock" type="button" data-key="concurrency">concurrency:
+  group: pages
+  cancel-in-progress: false</button>
+            <button class="yblock" type="button" data-key="job">jobs:
+  deploy:</button>
+            <button class="yblock" type="button" data-key="runner">    runs-on: ubuntu-latest</button>
+            <button class="yblock" type="button" data-key="environment">    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}</button>
+            <div class="yblock" style="cursor:default">    steps:</div>
+            <button class="yblock step" type="button" data-key="checkout">- name: Get the code
+  uses: actions/checkout@v4</button>
+            <button class="yblock step" type="button" data-key="configure">- name: Set up Pages
+  uses: actions/configure-pages@v5</button>
+            <button class="yblock step" type="button" data-key="upload">- name: Package the app folder
+  uses: actions/upload-pages-artifact@v3
+  with:
+    path: app</button>
+            <button class="yblock step" type="button" data-key="deploy">- name: Publish
+  id: deployment
+  uses: actions/deploy-pages@v4</button>
+          </div>
+
+          <div class="panel card" id="yaml-panel" aria-live="polite"></div>
+        </div>
+
+        <h3 style="margin-top:28px">The deploy job as a flow</h3>
+        <p class="muted">The same job, shown as the four steps that run one after another on the runner.</p>
+        <div class="jobflow" role="group" aria-label="Deploy job steps">
+          <button type="button" data-key="checkout">1. Get the code</button><span class="arrow">&rarr;</span>
+          <button type="button" data-key="configure">2. Set up Pages</button><span class="arrow">&rarr;</span>
+          <button type="button" data-key="upload">3. Package app/</button><span class="arrow">&rarr;</span>
+          <button type="button" data-key="deploy">4. Publish</button><span class="arrow">&rarr;</span>
+          <button type="button" data-key="live">Live URL</button>
+        </div>
+
+        <div class="callout"><strong>Compare with GitLab.</strong> The same result needs about five lines: a job named <code>pages</code> that copies <code>app/*</code> into a <code>public</code> folder and lists it under <code>artifacts: paths</code>. GitHub splits it into explicit, reusable actions.</div>
+
+        <h3 style="margin-top:20px">The same pipeline in GitLab, for comparison</h3>
+<pre class="static-cmd">pages:
+  stage: deploy
+  script:
+    - mkdir public
+    - cp -r app/* public/
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"</pre>
+      </section>
+
+      <!-- 5. SHARE -->
+      <section id="share">
+        <h2>5. Use your GitHub Pages link to share your portfolio</h2>
+        <p class="lead">Once the deploy job is green, your site has a public link. The pattern is <code>https://username.github.io/repository-name/</code>, for example <code>https://aasifashaik029.github.io/portfolio-devops/</code>.</p>
+
+        <h3 style="margin-top:20px">Where to put the link</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Where</th><th>How</th></tr></thead>
+            <tbody>
+              <tr><td>Resume</td><td>Add the link next to your LinkedIn and email, at the top of the page.</td></tr>
+              <tr><td>LinkedIn</td><td>Profile, Contact info, add a Website. Also add it to the <b>Featured</b> section.</td></tr>
+              <tr><td>GitHub profile</td><td>On the repo page click the gear next to <b>About</b>, tick <b>Use your GitHub Pages website</b>. Also put it in your profile's Website field.</td></tr>
+              <tr><td>Hashnode</td><td>Profile settings, Social links, Website.</td></tr>
+              <tr><td>Notion</td><td>In a Notion page type <code>/embed</code> and paste the link to show the live site inside the page, or <code>/bookmark</code> for a preview card with a click-through. If the embed stays blank, use the bookmark.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:24px">How you keep it up to date</h3>
+        <div class="flow" aria-label="Update flow">
+          <div class="node on">Edit in VS Code</div><span class="arrow on">&rarr;</span>
+          <div class="node on">Branch</div><span class="arrow on">&rarr;</span>
+          <div class="node on">Pull request</div><span class="arrow on">&rarr;</span>
+          <div class="node on">Merge to main</div><span class="arrow on">&rarr;</span>
+          <div class="node on">Pipeline redeploys</div><span class="arrow on">&rarr;</span>
+          <div class="node on">Same link, new content</div>
+        </div>
+
+        <div class="grid" style="margin-top:16px">
+          <div class="card"><h3>Custom domain (optional)</h3><p class="muted">A name like <code>aasifashaik.dev</code> costs roughly 10 to 15 USD a year. Repo Settings, Pages, Custom domain, then add a CNAME record at your domain provider.</p></div>
+          <div class="card"><h3>Keep it public-safe</h3><p class="muted">Everything in a public repo and on the site is visible to everyone. Leave out phone numbers, tokens and employer-internal details, and remember git history is permanent.</p></div>
+          <div class="card"><h3>Free plan rule</h3><p class="muted">GitHub Pages on a free account needs a <b>public</b> repository. A private repo needs a paid plan.</p></div>
+        </div>
+      </section>
+
+      <!-- FIXES -->
+      <section id="fixes">
+        <h2>When it goes wrong</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>What you see</th><th>Why</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td><code>403</code> on <code>git push</code></td><td>Wrong password, or a token without <code>repo</code> scope, or you used your email as the username.</td><td>Username <code>AasifaShaik029</code>, password = classic token with <code>repo</code> and <code>workflow</code>.</td></tr>
+              <tr><td>403 mentioning workflow files</td><td>Token has no <code>workflow</code> scope.</td><td>Create a new classic token with <code>workflow</code> ticked.</td></tr>
+              <tr><td><code>upstream is gone</code></td><td>GitHub's repo had no main branch yet.</td><td><code>git push -u origin main</code> creates it.</td></tr>
+              <tr><td><code>No commits yet</code></td><td>A new, empty clone.</td><td>Normal. Make your first commit.</td></tr>
+              <tr><td>Checks 0 on the pull request</td><td>The workflow only runs on pushes to main.</td><td>Expected. Add a pull request trigger in a later lab.</td></tr>
+              <tr><td>Actions run does not start after merge</td><td>The workflow is not in <code>.github/workflows/</code>, or Pages Source is not GitHub Actions.</td><td>Check the folder name and Settings, Pages, Source.</td></tr>
+              <tr><td>Site shows 404</td><td>The run has not finished, or <code>path: app</code> has no <code>index.html</code>.</td><td>Wait for the green tick and check <code>app/index.html</code> exists.</td></tr>
+              <tr><td>Preview never appears after a PR (Argo CD lab)</td><td>The PR was opened in the original upstream repo instead of your fork.</td><td>Open the PR from your own fork's compare page.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>Lab 1 of the DevOps End to End blog by Aasifa Shaik</footer>
+
+  <script src="assets/site.js"></script>
+  <script src="assets/lab1.js"></script>
+</body>
+</html>
